@@ -1,0 +1,5 @@
+# working notes, test reports and screenshots stay on this computer
+docs/
+# scratch
+*.log
+node_modules/
