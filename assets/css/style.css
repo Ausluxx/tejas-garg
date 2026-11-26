@@ -357,7 +357,7 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
 .back { position: relative; background: var(--cover); color: var(--on-cover); padding-top: var(--back); }
 .back .wrap { position: relative; }
 .sitter { position: absolute; right: clamp(24px, 9vw, 130px); top: 0; width: clamp(72px, 6vw, 92px); translate: 0 calc(-52% - var(--back)); z-index: 2; pointer-events: none; }
-.back-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 90px); align-items: end; }
+.back-grid { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .back-grid > div { display: grid; gap: 24px; justify-items: start; }
 .back .lead { color: var(--on-cover-2); }
 .mail { display: inline-flex; align-items: center; gap: .3em; margin-top: 10px; font-size: clamp(1.3rem, .6rem + 3.4vw, 3rem); font-weight: 620; letter-spacing: -0.03em; line-height: 1.15; overflow-wrap: anywhere; background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 100% / 100% 2px; padding-block: 8px 10px; transition: color .25s; }
@@ -366,7 +366,7 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
 .c-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 .c-links a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: rgb(243 238 225 / .4); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .c-links a:hover { text-decoration-color: var(--hi); }
-.seal { width: clamp(120px, 17vw, 230px); height: auto; stroke: var(--hi); stroke-width: 2.6; }
+.seal { justify-self: center; margin-left: calc(-1 * clamp(32px, 5vw, 72px)); width: min(100%, clamp(160px, 20vw, 290px)); height: auto; stroke: var(--hi); stroke-width: 2.3; }  /* centred in the green space beside the text */
 .foot { margin-top: clamp(44px, 4.6vw, 68px); padding-block: 24px 28px; border-top: 1px solid rgb(243 238 225 / .22); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; font-size: .875rem; color: var(--on-cover-2); }
 .foot .brand { color: var(--on-cover); }
 .foot p { max-width: 62ch; }
