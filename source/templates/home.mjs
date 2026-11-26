@@ -1,7 +1,7 @@
 // The homepage, section by section. Words come from content/site.mjs.
 import * as c from "../content/site.mjs";
 import { projects } from "../content/projects.mjs";
-import { attr, href, ext, icon, linkIcon, tg, img, shot, print, contactLinks, footer } from "./parts.mjs";
+import { attr, href, ext, icon, linkIcon, tg, seal, img, shot, print, contactLinks, footer } from "./parts.mjs";
 
 const root = "";
 const h = (x) => href(root, x, true);
@@ -252,7 +252,6 @@ const outside = () => {
 const contact = () => `
   <section class="back" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      ${img(root, "me-seated", [300, 520], "", "110px", { cls: "sitter" })}
       <div class="back-grid">
         <div>
           <h2 class="h2 big rv" id="contact-h">${c.contact.heading}</h2>
@@ -260,7 +259,7 @@ const contact = () => `
           <a class="mail rv" href="mailto:${c.site.email}">${c.site.email} ${icon("out")}</a>
           ${contactLinks(root)}
         </div>
-        ${tg("tg seal rv")}
+        ${seal(img(root, "me-seated", [300, 520], "", "110px", { cls: "sitter" }))}
       </div>
       ${footer()}
     </div>

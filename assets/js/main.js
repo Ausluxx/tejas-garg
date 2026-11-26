@@ -83,6 +83,41 @@
   var plate = $("[data-print]");
   if (plate) printPortrait(plate);
 
+  /* ---- the back cover's TG: drawn in with a pen when it scrolls into view,
+     and drawn again when the pointer rests on it ---- */
+  $$(".seal").forEach(function (svg) {
+    if (reduce || !("IntersectionObserver" in window)) return; // stays fully drawn
+    var g = $(".seal-g", svg), t = $(".seal-t", svg), nib = $(".nib", svg);
+    var len = g.getTotalLength(), busy = false;
+    var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var set = function (p, q) {
+      g.style.strokeDashoffset = String(1 - p); t.style.strokeDashoffset = String(1 - q);
+      var pt = g.getPointAtLength(len * p); nib.setAttribute("cx", pt.x); nib.setAttribute("cy", pt.y);
+    };
+    function draw() {
+      if (busy) return; busy = true;
+      var t0 = performance.now(), A = 1350, B0 = 230, B = 520, END = 1700;
+      (function frame(now) {
+        var e = now - t0;
+        set(ease(clamp01(e / A)), ease(clamp01((e - B0) / B)));
+        // the nib shows while the pen moves, then lifts off
+        nib.style.opacity = String(e < A ? Math.min(1, e / 120) : Math.max(0, 1 - (e - A) / 260));
+        if (e < END) requestAnimationFrame(frame);
+        else { nib.style.opacity = "0"; svg.classList.add("stamped"); setTimeout(function () { svg.classList.remove("stamped"); busy = false; }, 520); }
+      })(t0);
+    }
+    if (!svg.getClientRects().length) return; // hidden on phones
+    set(0, 0);
+    var seen = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { seen.disconnect(); setTimeout(draw, 250); }
+    }, { threshold: 0.6 });
+    seen.observe(svg);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      svg.addEventListener("pointerenter", function () { if (!busy) { set(0, 0); draw(); } });
+    }
+  });
+
   /* ---- the desk: photo prints you can pick up and move (mouse and pen only) ---- */
   var desk = $("[data-desk]");
   if (desk && window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)").matches) {

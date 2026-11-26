@@ -21,6 +21,11 @@ const paths = {
 export const icon = (n) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[n]}</svg>`;
 export const linkIcon = (h) => icon(/^https?:/.test(h) ? "out" : /\.pdf$/.test(h) ? "down" : "right");
 
+/** The big TG on the back cover. The script draws it in as if with a pen (a
+ *  nib dot follows the stroke); without the script it simply shows. Anything
+ *  passed in (the seated photo) shares its column, so both sit on one centre line. */
+export const seal = (inner = "") => `<div class="seal-col">${inner}<svg class="seal" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="seal-g" pathLength="1" d="M4 14H31A13.5 13.5 0 1 0 44.5 27.5H36V33"/><path class="seal-t" pathLength="1" d="M14 14V44"/><circle class="nib" r="1.9" cx="4" cy="14"/></svg></div>`;
+
 export const tg = (cls = "tg") => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 14H31A13.5 13.5 0 1 0 44.5 27.5H36V33"/><path pathLength="1" d="M14 14V44"/></svg>`;
 
 /** A responsive <img> from assets/img: name + widths -> src, srcset, real width/height. */

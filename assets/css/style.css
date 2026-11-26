@@ -366,7 +366,16 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
 .c-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 .c-links a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: rgb(243 238 225 / .4); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .c-links a:hover { text-decoration-color: var(--hi); }
-.seal { justify-self: center; margin-left: calc(-1 * clamp(32px, 5vw, 72px)); width: min(100%, clamp(160px, 20vw, 290px)); height: auto; stroke: var(--hi); stroke-width: 2.3; }  /* centred in the green space beside the text */
+/* The TG column is centred in the green space beside the text (the negative
+   margin takes back the grid gap). The seated photo hangs in the same column,
+   so he always sits directly above the mark. */
+.back-grid > .seal-col { position: relative; align-self: stretch; display: grid; place-items: center; margin-left: calc(-1 * clamp(32px, 5vw, 72px)); }
+.seal { width: min(100%, clamp(160px, 20vw, 290px)); height: auto; fill: none; stroke: var(--hi); stroke-width: 2.3; overflow: visible; }
+.seal path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.seal .nib { fill: var(--on-cover); stroke: none; opacity: 0; }
+@media (min-width: 900px) {
+  .seal-col .sitter { left: 50%; right: auto; translate: -50% calc(-52% - var(--back)); }
+}
 .foot { margin-top: clamp(44px, 4.6vw, 68px); padding-block: 24px 28px; border-top: 1px solid rgb(243 238 225 / .22); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; font-size: .875rem; color: var(--on-cover-2); }
 .foot .brand { color: var(--on-cover); }
 .foot p { max-width: 62ch; }
@@ -484,6 +493,7 @@ html:not(.js) .filters { display: none; }
   .desk .print { position: relative; inset: auto; width: auto; }
   .desk .d3 { grid-column: 1 / -1; width: 56%; justify-self: center; }
   .seal { display: none; }
+  .back-grid > .seal-col { display: contents; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .case-side { position: static; }
   .honours li { grid-template-columns: minmax(0, 1fr); }
@@ -573,10 +583,6 @@ html:not(.js) .filters { display: none; }
       .me { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     }
   }
-  .seal path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  .js .seal.rv path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
-  .js .seal.rv.in path { stroke-dashoffset: 0; }
-  .js .seal.rv, .js .seal.rv.in { opacity: 1; translate: none; }
 }
 @property --drift { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @keyframes rise { from { opacity: 0; translate: 0 34%; } }
@@ -588,6 +594,12 @@ html:not(.js) .filters { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* the TG settles with a small press once the pen lifts, like a stamp */
+@media (prefers-reduced-motion: no-preference) {
+  .seal { transition: scale .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .seal.stamped { scale: 1.045; transition-duration: .18s; }
 }
 
 /* ---------- 12. on paper ---------- */

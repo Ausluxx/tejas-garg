@@ -1,7 +1,7 @@
 // projects.html (the list) and work/<slug>.html (one page per project).
 import { site, projectsPage as P, exploring } from "../content/site.mjs";
 import { projects } from "../content/projects.mjs";
-import { href, ext, icon, linkIcon, tg, shot, contactLinks, footer } from "./parts.mjs";
+import { href, ext, icon, linkIcon, tg, seal, shot, contactLinks, footer } from "./parts.mjs";
 
 const closing = (root, heading, lead) => `
   <section class="back back-short" aria-labelledby="close-h">
@@ -13,7 +13,7 @@ const closing = (root, heading, lead) => `
           <a class="mail rv" href="mailto:${site.email}">${site.email} ${icon("out")}</a>
           ${contactLinks(root)}
         </div>
-        ${tg("tg seal rv")}
+        ${seal()}
       </div>
       ${footer()}
     </div>
