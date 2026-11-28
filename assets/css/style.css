@@ -191,7 +191,10 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
 @media (min-width: 1024px) {
   .cover { height: max(600px, min(100svh, 66vw, 1300px)); --u: min(1vw, max(9.6px, min(1.6svh, 20.8px))); }
   .cover-in { position: absolute; inset: 0; }
-  .name { position: absolute; z-index: 1; inset: max(86px, calc(7.4 * var(--u))) 0 auto 0; display: grid; grid-template-columns: 1fr calc(23.6 * var(--u)) 1fr; font-size: calc(17 * var(--u)); }
+  .name { position: absolute; z-index: 1; inset: max(86px, calc(7.4 * var(--u))) 0 auto 0; display: grid; grid-template-columns: 1fr calc(23.6 * var(--u)) 1fr;
+    /* as large as the window allows: 21 units, but never wider than the space
+       either side of the figure (each word is about 1.85em wide) */
+    font-size: min(calc(21 * var(--u)), calc((100vw - 23.6 * var(--u) - 2 * var(--pad)) / 3.7)); }
   .name span:first-child { grid-column: 1; justify-self: end; }
   .name span:last-child { grid-column: 3; justify-self: start; }
   .me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: calc(48.6 * var(--u)); translate: -50% var(--drift, 0%); }
