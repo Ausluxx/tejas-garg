@@ -243,7 +243,7 @@ const outside = () => {
       </div>
       <div class="desk" data-desk>
         ${O.prints.map((p, i) => print(root, p, "(max-width: 899px) 44vw, 300px", `rv ${tilt[i % 4]} d${i + 1}`)).join("\n        ")}
-        <p class="desk-hint hand" aria-hidden="true">pick one up</p>
+        <p class="desk-hint hand" aria-hidden="true">drag the photos around</p>
       </div>
     </div>
   </section>`;

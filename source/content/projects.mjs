@@ -20,14 +20,14 @@ export const projects = [
     sections: [
       ["Approach", "Rank stocks on combined momentum and quality signals, weighting the two by their measured information coefficient (IC²) over a 36-month training window rather than by gut feel."],
       ["What I built", "A long-only strategy with portfolios built by a quadratic-programming optimiser under position limits, tested walk-forward with transaction costs, and an interactive dashboard to compare turnover settings."],
-      ["Result", "Out of sample from February 2022 to June 2026, net of costs, the chosen setting (λ = 0.05) compounded to 1.81× against 1.38× for the index. Best year +34.4% (2023), worst year (6.0%) (2026)."],
+      ["Result", "Out of sample from February 2022 to June 2026, net of costs, the chosen setting (λ = 0.05) compounded to 1.81× against 1.38× for the index. Best year +34.4% (2023), worst year −6.0% (2026)."],
       ["What it taught me", "The most aggressive setting had the highest gross alpha but paid the most in costs; trading less won on a net basis. Momentum’s IC was borderline (−0.0018) against quality’s +0.0064, so the blend leaned 58% quality. Out-of-sample testing and costs are what separate an edge from a curve-fit."],
     ],
     results: [
       ["Total return", "+81.3%", "Nifty 50: +37.6%"],
       ["Annualised", "+14.4%", "Nifty 50: +7.5%"],
       ["Sharpe, net", "0.90", "Sortino 1.45"],
-      ["Max drawdown", "(19.8%)", ""],
+      ["Max drawdown", "−19.8%", ""],
       ["Hit rate", "66.0%", ""],
     ],
     bars: {
@@ -59,7 +59,7 @@ export const projects = [
       ["What it taught me", "Why a single market beta was never enough, and the statistical discipline that keeps a factor result honest instead of merely impressive. The dashboard states its own caveat: it projects today’s Nifty 50 backward, so survivorship bias is present."],
     ],
     results: [
-      ["Equities regressed", "50/50", "Nifty 50"],
+      ["Equities regressed", "All 50", "Nifty 50 stocks"],
       ["Mean cross-sectional R²", "35%", ""],
       ["Window", "2 yrs", "Jul 2024–Jul 2026"],
     ],
@@ -79,7 +79,7 @@ export const projects = [
     group: "valuation",
     kind: "Valuation · Financial modelling · Excel",
     status: "Model on GitHub",
-    question: "How much is SpaceX actually worth, built up from its own S-1/A filing?",
+    question: "What is SpaceX actually worth, valued from the ground up using its own S-1/A filing?",
     sections: [
       ["Source", "SEC Form S-1/A, Amendment No. 2 (filed 3 June 2026). Valuation date 19 June 2026; SpaceX listed on Nasdaq on 12 June 2026 at $135 a share. Every hard-coded number is in blue font and traceable to the filing."],
       ["What I built", "A full three-statement model with segment forecasts for Space, Starlink and AI, integrated operating schedules, Bear, Base and Bull scenarios toggled from one assumptions cell, and an interactive dashboard."],
@@ -213,7 +213,7 @@ export const projects = [
     building: true,
     question: "Expense tracking fails because logging is a chore. What if you could just type “180 Uber”?",
     sections: [
-      ["What I’m building", "An installable phone app that turns plain-language entries into structured transactions, local-first so the data stays mine and capture takes about two seconds."],
+      ["What I’m building", "An installable phone app that turns plain-language entries into structured transactions. Local-first, so the data stays mine, and logging takes about two seconds."],
       ["The finance in it", "How personal-finance data should actually be categorised, and why removing friction is the whole game in expense tracking."],
     ],
     concepts: ["Plain-language capture", "Local-first data", "Transaction categorisation"],

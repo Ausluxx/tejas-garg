@@ -69,11 +69,11 @@
       <dl class="case-dl">
         <div><dt>Approach</dt><dd>Rank stocks on combined momentum and quality signals, weighting the two by their measured information coefficient (IC²) over a 36-month training window rather than by gut feel.</dd></div>
         <div><dt>What I built</dt><dd>A long-only strategy with portfolios built by a quadratic-programming optimiser under position limits, tested walk-forward with transaction costs, and an interactive dashboard to compare turnover settings.</dd></div>
-        <div><dt>Result</dt><dd>Out of sample from February 2022 to June 2026, net of costs, the chosen setting (λ = 0.05) compounded to 1.81× against 1.38× for the index. Best year +34.4% (2023), worst year (6.0%) (2026).</dd></div>
+        <div><dt>Result</dt><dd>Out of sample from February 2022 to June 2026, net of costs, the chosen setting (λ = 0.05) compounded to 1.81× against 1.38× for the index. Best year +34.4% (2023), worst year −6.0% (2026).</dd></div>
         <div><dt>What it taught me</dt><dd>The most aggressive setting had the highest gross alpha but paid the most in costs; trading less won on a net basis. Momentum’s IC was borderline (−0.0018) against quality’s +0.0064, so the blend leaned 58% quality. Out-of-sample testing and costs are what separate an edge from a curve-fit.</dd></div>
       </dl>
       <aside class="case-side" aria-label="Key details">
-        <dl class="results stack"><div><dt>Total return</dt><dd><span class="num">+81.3%</span><span class="vs">Nifty 50: +37.6%</span></dd></div><div><dt>Annualised</dt><dd><span class="num">+14.4%</span><span class="vs">Nifty 50: +7.5%</span></dd></div><div><dt>Sharpe, net</dt><dd><span class="num">0.90</span><span class="vs">Sortino 1.45</span></dd></div><div><dt>Max drawdown</dt><dd><span class="num">(19.8%)</span></dd></div><div><dt>Hit rate</dt><dd><span class="num">66.0%</span></dd></div></dl>
+        <dl class="results stack"><div><dt>Total return</dt><dd><span class="num">+81.3%</span><span class="vs">Nifty 50: +37.6%</span></dd></div><div><dt>Annualised</dt><dd><span class="num">+14.4%</span><span class="vs">Nifty 50: +7.5%</span></dd></div><div><dt>Sharpe, net</dt><dd><span class="num">0.90</span><span class="vs">Sortino 1.45</span></dd></div><div><dt>Max drawdown</dt><dd><span class="num">−19.8%</span></dd></div><div><dt>Hit rate</dt><dd><span class="num">66.0%</span></dd></div></dl>
         <div class="concepts">
           <h2>Concepts</h2>
           <ul><li>Momentum</li><li>Quality</li><li>Information coefficient</li><li>Quadratic-programming optimiser</li><li>Walk-forward testing</li><li>Transaction costs</li><li>Turnover penalty</li></ul>
@@ -116,7 +116,7 @@
       </div>
       <footer class="foot">
         <span class="brand"><svg class="tg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 14H31A13.5 13.5 0 1 0 44.5 27.5H36V33"/><path pathLength="1" d="M14 14V44"/></svg><span>Tejas Garg</span></span>
-        <p>Every figure on this site comes from my résumé, my project outputs or the documents behind them.</p>
+        <p>Every figure on this site traces back to my project outputs or the documents behind them.</p>
         <span>© 2026 · New Delhi</span>
       </footer>
     </div>

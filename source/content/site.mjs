@@ -20,34 +20,34 @@ export const site = {
   title: "Tejas Garg · Economics & Finance, Shiv Nadar University",
   description:
     "Tejas Garg studies Economics & Finance at Shiv Nadar University (2027). Investment banking intern at Resurgent India, Student Council Vice President, Student of the Year 2026, and the builder of nine finance projects.",
-  footnote: "Every figure on this site comes from my résumé, my project outputs or the documents behind them.",
+  footnote: "Every figure on this site traces back to my project outputs or the documents behind them.",
 };
 
 export const hero = {
   thesis: "I like figuring out <mark>why</mark> a number is what it is.",
-  sub: "Investment banking, two years on the Student Council, and a lot of finance projects I’ve built along the way.",
+  sub: "An investment banking internship, two years on the Student Council, and a lot of finance projects I’ve built along the way.",
   photoAlt: "Tejas Garg smiling, in round glasses and a grey-blue sweater",
 };
 
 export const about = {
   heading: "There’s a person behind the spreadsheets.",
   paragraphs: [
-    "I study Economics & Finance, and most of my interest in finance has come from actually working with it, in an investment banking internship, on the Student Council, and through the projects I build outside class.",
-    "The classroom gave me the foundations. The rest came from doing, spending a summer in an investment banking team in Gurugram, managing finances for 58 clubs and societies, and spending far too many evenings rebuilding models until I understood where the numbers were coming from.",
+    "I study Economics & Finance, but most of my interest in it came from hands-on work: an investment banking internship, the Student Council, and the projects I build outside class.",
+    "The classroom gave me the foundations. The rest came from doing: a summer with an investment banking team in Gurugram, managing finances for 58 clubs and societies, and far too many evenings rebuilding models until I understood where the numbers came from.",
   ],
   photoAlt: "Tejas Garg laughing, in a dark zip-neck sweater",
 };
 
 export const numbers = {
   heading: "A few numbers.",
-  lead: "Every figure has a source behind it.",
+  lead: "Each one is backed by a source.",
   items: [
-    { fig: "8.83", unit: "/10", what: "Cumulative GPA, B.Sc. (Research) in Economics & Finance, with the Dean’s List twice", source: "Shiv Nadar University, through semester 6", href: "assets/resume/Tejas-Garg-Resume.pdf", when: "2023–26" },
+    { fig: "8.83", unit: "/10", what: "Cumulative GPA, B.Sc. (Research) in Economics & Finance, and named to the Dean’s List twice", source: "Shiv Nadar University, through semester 6", href: "assets/resume/Tejas-Garg-Resume.pdf", when: "2023–26" },
     { fig: "200+", what: "Indian funding rounds tracked in a live Deal Tracker, alongside 150+ funds", source: "Resurgent India internship", href: "#experience", when: "2025" },
-    { fig: "₹20L+", what: "Clubs & societies funds handled, from a ₹20–25L total allocation", source: "Secretary of Treasury, Student Council", href: "#leadership", when: "2025–26" },
+    { fig: "₹20L+", what: "Club and society funds handled, from a ₹20–25L total allocation", source: "Secretary of Treasury, Student Council", href: "#leadership", when: "2025–26" },
     { fig: "58", what: "Clubs and societies whose budget approvals and reimbursements I managed", source: "Secretary of Treasury, Student Council", href: "#leadership", when: "2025–26" },
-    { fig: "Top 3.3%", what: "Of 9,172 registrants in the Matiks product case competition, case round", source: "Matiks retention case", href: "work/matiks.html", when: "2026" },
-    { fig: "+81.3%", what: "Backtested total return of my NSE momentum + quality strategy, net of costs, against +37.6% for the Nifty 50", source: "Project dashboard", href: "work/nse-momentum-quality.html", when: "Feb 22–Jun 26" },
+    { fig: "Top 3.3%", what: "Of 9,172 registrants in the Matiks product case competition (case round)", source: "Matiks retention case", href: "work/matiks.html", when: "2026" },
+    { fig: "+81.3%", what: "Backtested total return of my NSE momentum + quality strategy, net of costs, against +37.6% for the Nifty 50", source: "Project dashboard", href: "work/nse-momentum-quality.html", when: "Feb 2022–Jun 2026" },
   ],
 };
 
@@ -61,10 +61,10 @@ export const experience = {
     ["When", "June–August 2025"],
   ],
   streams: [
-    { name: "Deal Tracker", fig: "200+ rounds · 150+ funds", text: "Built and kept live a tracker of Indian funding rounds and funds on Tracxn, mapping sector focus, investment stage and portfolio fit, so each mandate could be matched to the investors most likely to fit it." },
+    { name: "Deal Tracker", fig: "200+ rounds · 150+ funds", text: "Built and maintained a live tracker of Indian funding rounds and funds on Tracxn, mapping sector focus, investment stage and portfolio fit, so each mandate could be matched to the investors most likely to invest." },
     { name: "Valuation benchmarking", fig: "15+ companies", text: "Ran structured peer comparisons of valuation multiples and competitive positioning. The output fed straight into Resurgent’s deal-pipeline research." },
-    { name: "Investment profiles", fig: "15+ firms", text: "Researched and wrote profiles of business model, sector dynamics and financial position, in the standard format the deal team used to screen opportunities." },
-    { name: "Investor mapping & outreach", fig: "10+ mandates · 100+ new investors", text: "Built investor databases for 10+ fundraising mandates, mapping 50+ active investors by stage, sector and portfolio fit. Found and profiled 100+ new investors through cold email and calls, and escalated the responsive ones to senior bankers." },
+    { name: "Investment profiles", fig: "15+ firms", text: "Researched and wrote profiles of each company’s business model, sector dynamics and financial position, in the standard format the deal team used to screen opportunities." },
+    { name: "Investor mapping & outreach", fig: "10+ mandates · 100+ new investors", text: "Built investor databases for 10+ fundraising mandates, mapping 50+ active investors by stage, sector and portfolio fit. Identified and profiled 100+ new investors, reached out through cold emails and calls, and escalated the responsive ones to senior bankers." },
   ],
   sectors: ["Fintech", "Renewable energy", "B2B marketplaces", "Healthcare", "Education finance", "Consumer goods"],
   photoAlt: "Tejas Garg in a grey-blue suit with a lanyard, hands in his pockets",
@@ -82,20 +82,20 @@ export const leadership = {
         "I left behind a centralised treasury database and financial ledger covering the University’s clubs and societies, along with standardised MoU templates, audit procedures, procurement SOPs and the Treasury Policy Compendium I co-authored. I also worked with the administration on fee and reimbursement issues, including a fee analysis that was taken to the Vice-Chancellor.",
         "The aim was simple. Make the University’s financial processes easier to understand, track and hand over to the next team.",
       ],
-      print: { img: "sot-cert", sizes: [700, 1200], alt: "Tejas Garg on stage collecting his Secretary of Treasury certificate", cap: "term wrapped, 2025–26" },
+      print: { img: "sot-cert", sizes: [700, 1200], alt: "Tejas Garg on stage collecting his Secretary of Treasury certificate", cap: "2025–26 council · completed" },
     },
     {
       title: "Secretary of Senate",
       when: "March – September 2026",
-      figs: [["6+", "committees co-ordinated"], ["10–20", "Senate and Executive Cabinet meetings on the record"]],
+      figs: [["6+", "committees co-ordinated"], ["10+", "Senate and Executive Cabinet meetings on the record"]],
       text: ["<b>Left behind:</b> an Executive Cabinet Work Log and a recurring manifesto review, so delivery against promises became auditable rather than self-reported."],
     },
     {
       title: "Vice President",
       when: "September 2026 – present",
       now: true,
-      figs: [["9+", "committees co-ordinated with university leadership"]],
-      text: ["<b>Now:</b> presiding over the Senate and leading the reconstitution of the Student Council Constitution: governance, roles, committees, elections and accountability, plus the policy frameworks that formalise how the Council runs."],
+      figs: [["9+", "committees I co-ordinate, working with university leadership"]],
+      text: ["<b>Now</b> presiding over the Senate and leading the reconstitution of the Student Council Constitution, covering governance, roles, committees, elections and accountability, along with the policy frameworks that formalise how the Council runs."],
     },
   ],
   councilPrint: { img: "council", sizes: [700, 1200], alt: "The Shiv Nadar University Student Council, 2025–26, posed together and laughing, a few of them flexing", cap: "the 2025–26 council" },
@@ -126,12 +126,12 @@ export const achievements = {
   prints: [
     { img: "soy-stage", sizes: [700, 1200], alt: "Tejas Garg on stage receiving the Student of the Year award, under a projected slide naming him", cap: "9 April 2026" },
     { img: "deans-spring", sizes: [480, 900], alt: "Tejas Garg in a pale blue shirt holding his Dean’s List certificate", cap: "SGPA 9.32" },
-    { img: "deans-monsoon", sizes: [700, 1200], alt: "Tejas Garg on stage receiving a Dean’s List certificate, beside a slide listing his SGPA of 8.96", cap: "and again · 8.96" },
+    { img: "deans-monsoon", sizes: [700, 1200], alt: "Tejas Garg on stage receiving a Dean’s List certificate, beside a slide listing his SGPA of 8.96", cap: "Dean’s List again · 8.96" },
   ],
   others: [
     { name: "Dean’s List, Spring 2025", note: "Top 10% of the programme · SGPA 9.32" },
     { name: "Dean’s List, Monsoon 2025", note: "Top 10% of the programme · SGPA 8.96" },
-    { name: "Top 3.3% of 9,172 registrants", note: "Matiks product case competition, case round, 2026", href: "work/matiks.html" },
+    { name: "Top 3.3% of 9,172 registrants", note: "Matiks product case competition (case round), 2026", href: "work/matiks.html" },
   ],
 };
 
@@ -171,13 +171,13 @@ export const exploring = {
     { title: "The Structural Transformation of Venture Capital in 2026", text: "In the first half of 2026, 89% of US venture capital raised went to established firms and AI took 86% of deal value. Is venture still funding startups, or financing infrastructure through a few consensus winners?", kind: "18-page deck", href: "https://www.linkedin.com/feed/update/urn:li:activity:7482320432025464832/" },
     { title: "Customer Value Funds", text: "General Catalyst committed up to $1B to IM8 by financing customer acquisition instead of buying equity: growth funding, separated from the cap table.", kind: "Essay", href: "https://www.linkedin.com/feed/update/urn:li:activity:7484959050288259072/" },
     { title: "One8, Second Wave", text: "How a successful product brand could become a connected ecosystem. Desire is abundant; trust is earned.", kind: "24-page strategy deck", href: "https://www.linkedin.com/feed/update/urn:li:activity:7487718486924959744/" },
-    { title: "The third layer of governance", text: "Drafting the right policy is the easy half. Making sure it is actually followed is the hard part, in a city and in a student council.", kind: "Essay", href: "https://www.linkedin.com/feed/update/urn:li:activity:7499073461575794688/" },
+    { title: "The third layer of governance", text: "Drafting the right policy is the easy half. Making sure it is actually followed is the hard half, whether in a city or a student council.", kind: "Essay", href: "https://www.linkedin.com/feed/update/urn:li:activity:7499073461575794688/" },
   ],
 };
 
 export const outside = {
   heading: "Outside finance.",
-  text: "Outside finance, I’m usually reading manga, watching anime, drawing, playing games, or planning the next trip. Most of the photos on this site are from places I’ve visited along the way.",
+  text: "Away from work, I’m usually reading manga, watching anime, drawing, playing games, or planning the next trip. Most of the photos on this site are from places I’ve visited along the way.",
   interests: ["Manga & anime", "Drawing & design", "Gaming", "Travel", "Building tools"],
   prints: [
     { img: "waterfall", sizes: [480, 900], alt: "Tejas Garg looking up at a tall curtain waterfall", cap: "Away from the desk" },
