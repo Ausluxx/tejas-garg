@@ -21,7 +21,7 @@ IMAGES = {
     "me-cafe": ("11.png", "cut", [800, 480], None),
     "me-seated": ("13.png", "cut", [520, 300], None),
     "window": ("8.png", "photo", [900], None),  # used only as the portrait in search-engine data
-    "waterfall": ("1.png", "photo", [900, 480], None),
+    "amritsar": ("Amritsar - Golden Temple.jpg", "photo", [900, 480], (180, 560, 1260, 2000)),
     "bali": ("7.png", "photo", [900, 480], None),
     "holi": ("6.png", "photo", [900, 480], None),
     "stage": ("12.png", "photo", [1200, 700], (0, 602, 1536, 1728)),

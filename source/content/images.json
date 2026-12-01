@@ -1,4 +1,12 @@
 {
+ "img/amritsar-480.webp": [
+  480,
+  640
+ ],
+ "img/amritsar-900.webp": [
+  900,
+  1200
+ ],
  "img/bali-480.webp": [
   480,
   640
@@ -102,14 +110,6 @@
  "img/stage-700.webp": [
   700,
   513
- ],
- "img/waterfall-480.webp": [
-  480,
-  640
- ],
- "img/waterfall-900.webp": [
-  900,
-  1200
  ],
  "img/window-900.webp": [
   900,

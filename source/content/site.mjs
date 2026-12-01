@@ -180,9 +180,9 @@ export const outside = {
   text: "Away from work, I’m usually reading manga, watching anime, drawing, playing games, or planning the next trip. Most of the photos on this site are from places I’ve visited along the way.",
   interests: ["Manga & anime", "Drawing & design", "Gaming", "Travel", "Building tools"],
   prints: [
-    { img: "waterfall", sizes: [480, 900], alt: "Tejas Garg looking up at a tall curtain waterfall", cap: "Away from the desk" },
-    { img: "bali", sizes: [480, 900], alt: "Tejas Garg on the coast in Bali", cap: "Bali" },
     { img: "holi", sizes: [480, 900], alt: "Tejas Garg covered in colour at Holi", cap: "Holi" },
+    { img: "amritsar", sizes: [480, 900], alt: "Tejas Garg at night at the Golden Temple in Amritsar, its gold reflected in the water behind him", cap: "Golden Temple, Amritsar" },
+    { img: "bali", sizes: [480, 900], alt: "Tejas Garg on the coast in Bali", cap: "Bali" },
   ],
 };
 
