@@ -68,6 +68,7 @@ const nav = (root, page) => {
 };
 
 export const contactLinks = (root) => `<div class="c-links">
+        <button class="copy-mail" type="button" data-copy="${site.email}" hidden>Copy email</button>
         <a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn ${icon("out")}</a>
         <a href="${site.github}" target="_blank" rel="noopener">GitHub ${icon("out")}</a>
         <a href="${root}${site.resume}" download>Résumé, PDF ${icon("down")}</a>

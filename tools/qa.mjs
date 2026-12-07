@@ -25,13 +25,15 @@ const IN_PAGE = `(async () => {
     const off = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1) && !e.closest('.cover, .desk, .menu'); }).slice(0, 4).map(e => e.tagName.toLowerCase() + '.' + e.className);
     out.push('sideways overflow: page is ' + de.scrollWidth + 'px wide in a ' + W + 'px window (' + off.join(', ') + ')');
   }
-  // 2. text that spills out of its own box
+  // 2. text that spills out of its own box (drawings are aria-hidden decoration, so they are set aside while measuring)
+  const ddOff = document.createElement('style'); ddOff.textContent = '.dd{display:none!important}'; document.head.appendChild(ddOff);
   for (const e of document.querySelectorAll('h1,h2,h3,p,li,dt,dd,a,span,button,figcaption')) {
     if (e.closest('.sr, .skip, .menu, .preview') || !e.offsetParent || e.querySelector('.print, .shot')) continue;
     if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' && e.clientWidth > 0) out.push('text spills: "' + e.textContent.trim().slice(0, 40) + '" (' + e.scrollWidth + ' in ' + e.clientWidth + ')');
     const r = e.getBoundingClientRect();
     if (r.width && (r.right > W + 1 || r.left < -1) && !e.closest('.cover, .desk')) out.push('off-screen text: "' + e.textContent.trim().slice(0, 40) + '"');
   }
+  ddOff.remove();
   // 3. images
   for (const i of document.images) {
     if (!i.naturalWidth) out.push('broken image: ' + i.getAttribute('src'));

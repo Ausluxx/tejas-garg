@@ -1,6 +1,7 @@
 // projects.html (the list) and work/<slug>.html (one page per project).
 import { site, projectsPage as P, exploring } from "../content/site.mjs";
 import { projects } from "../content/projects.mjs";
+import { covers } from "./doodles.mjs";
 import { href, ext, icon, linkIcon, tg, seal, shot, contactLinks, footer } from "./parts.mjs";
 
 const closing = (root, heading, lead) => `
@@ -52,7 +53,7 @@ export function projectsIndex() {
           ${projects.map((p, i) => `<div class="pv${i === 0 ? " on" : ""}" data-for="${p.slug}">${
             p.images?.length
               ? `<span class="tape"></span>${shot(root, p.images[0].file, "")}`
-              : `<p class="pv-q">${p.question}</p>${p.building ? '<p class="hand">in development</p>' : ""}`
+              : covers[p.slug] ? covers[p.slug]() : `<p class="pv-q">${p.question}</p>${p.building ? '<p class="hand">in development</p>' : ""}`
           }</div>`).join("\n          ")}
         </div>
       </div>
@@ -99,7 +100,7 @@ export function projectPage(p) {
         </div>
       </div>
     </header>
-    ${first ? `<div class="wrap">${fig(first, true)}</div>` : ""}
+    ${first ? `<div class="wrap">${fig(first, true)}</div>` : covers[p.slug] ? `<div class="wrap"><figure class="case-shot case-cover enter e3" aria-hidden="true">${covers[p.slug]()}</figure></div>` : ""}
     <div class="wrap case-body enter e3">
       <dl class="case-dl">
         ${p.sections.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n        ")}

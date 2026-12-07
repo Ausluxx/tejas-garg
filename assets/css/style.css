@@ -535,6 +535,75 @@ html:not(.js) .filters { display: none; }
 
 @media (max-width: 359px) { .sitter { right: 8px; width: 46px; } }
 
+
+/* ---------- margin notes: the drawn layer ----------
+   One system across the site: forest-green line work on the pages, cream on the
+   covers, yellow only for marks. Lines draw themselves once, when their block
+   arrives; with reduced motion or no script they are simply there. */
+.dd { display: block; overflow: visible; fill: none; stroke: rgb(14 42 32 / .62); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.dd .thin { stroke-width: 1.1; opacity: .8; }
+.dd .mark { stroke: var(--hi); stroke-width: 3; }
+.dd .bar { stroke: rgb(14 42 32 / .2); stroke-width: 9; }
+.dd .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.dd text { fill: rgb(14 42 32 / .75); stroke: none; font-family: var(--hand); font-weight: 500; font-size: 24px; }
+.dd text.sm { font-size: 20px; }
+
+/* hero: cream contours in the corner, three marks beside the head */
+.hero-contours { position: absolute; z-index: 0; left: 0; top: 0; width: min(46vw, 300px); stroke: rgb(243 238 225 / .3); stroke-width: 1.2; }
+.dd-ticks { display: none; }
+
+/* about: the underline under "spreadsheets", graph paper behind the photo block */
+.ul-word { position: relative; display: inline-block; isolation: isolate; }
+.dd-under { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .3em; z-index: -1; }
+.about-me::before { content: ""; position: absolute; inset: 14% -18px -18px 18px; background-image: linear-gradient(rgb(14 42 32 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(14 42 32 / .1) 1px, transparent 1px); background-size: 16px 16px; }
+
+/* internship, council: drawings in the side column */
+.dd-doc { width: min(240px, 74%); margin: 10px 0 0 2px; stroke: rgb(14 42 32 / .7); }
+.dd-portico { width: min(250px, 72%); margin-top: 6px; }
+
+/* award: laurel on the panel, a star at the heading */
+.dd-laurel { position: absolute; left: 50%; bottom: 2%; width: 96%; translate: -50% 0; stroke: rgb(243 238 225 / .5); stroke-width: 1.4; }
+
+/* outside: pencil under the interests, the plane's path toward the photos */
+.dd-pencil { width: 140px; margin-top: 4px; }
+.dd-plane { display: none; }
+
+/* contact: an arrow at the email, a quiet copy button */
+.mail-wrap { position: relative; }
+.mail-arrow { position: absolute; right: -104px; top: -46px; width: 88px; }
+.copy-mail { min-height: 44px; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: rgb(243 238 225 / .4); text-decoration-thickness: 1.5px; text-underline-offset: .25em; transition: text-decoration-color .2s; }
+.copy-mail:hover { text-decoration-color: var(--hi); }
+.copy-mail.done { text-decoration-color: var(--hi); }
+
+/* project covers, where a project has no screenshot */
+.dd-cover { width: 100%; height: 100%; }
+.pv .dd-cover { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+.case-cover { padding: 10px; max-width: 760px; aspect-ratio: 4 / 3; }
+
+@media (min-width: 1200px) {
+  .dd-plane { display: block; position: absolute; left: 44%; bottom: -4%; width: 250px; z-index: 0; }
+  .outside-text { position: relative; }
+}
+@media (min-width: 1024px) {
+  .dd-ticks { display: block; position: absolute; z-index: 3; left: calc(50% + 6.2 * var(--u)); top: calc(10.4 * var(--u)); width: calc(3.8 * var(--u)); }
+  .dd-ticks .mark { stroke-width: 4.5; }
+}
+@media (max-width: 899px) {
+  .dd-portico { display: none; }
+}
+@media (max-width: 1099px) {
+  .mail-arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv .dd .ink, .js .dd.rv .ink { stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1) calc(.25s + var(--dly, 0s)); }
+  .js .rv.in .dd .ink, .js .dd.rv.in .ink { stroke-dashoffset: 0; }
+  .js .dd.rv, .js .dd.rv.in { opacity: 1; translate: none; }
+  .hero-contours .ink { animation: ink 1.6s cubic-bezier(.65, 0, .35, 1) calc(.6s + var(--dly, 0s)) both; }
+  .dd-under .ink { transition-delay: calc(.7s + var(--dly, 0s)); }
+}
+@keyframes ink { from { stroke-dashoffset: 1; } }
+
 /* ---------- 11. motion ---------- */
 @view-transition { navigation: auto; }
 
@@ -607,7 +676,7 @@ html:not(.js) .filters { display: none; }
 
 /* ---------- 12. on paper ---------- */
 @media print {
-  .nav, .skip, .burger, .desk-hint, .filters, .preview, .sitter, .seal { display: none !important; }
+  .nav, .skip, .burger, .desk-hint, .filters, .preview, .sitter, .seal, .dd { display: none !important; }
   .js .rv, .js .rv mark { opacity: 1 !important; translate: none !important; }
   .cover, .back { background: #fff !important; color: #000 !important; }
   .cover { height: auto !important; }

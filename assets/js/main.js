@@ -118,6 +118,19 @@
     }
   });
 
+  /* ---- copy the email address, with a plain confirmation ---- */
+  if (navigator.clipboard && window.isSecureContext) {
+    $$("[data-copy]").forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
+          btn.textContent = "Copied"; btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Copy email"; btn.classList.remove("done"); }, 1800);
+        });
+      });
+    });
+  }
+
   /* ---- the desk: photo prints you can pick up and move (mouse and pen only) ---- */
   var desk = $("[data-desk]");
   if (desk && window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)").matches) {

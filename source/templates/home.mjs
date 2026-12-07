@@ -1,5 +1,6 @@
 // The homepage, section by section. Words come from content/site.mjs.
 import * as c from "../content/site.mjs";
+import * as dd from "./doodles.mjs";
 import { projects } from "../content/projects.mjs";
 import { attr, href, ext, icon, linkIcon, tg, seal, img, shot, print, contactLinks, footer } from "./parts.mjs";
 
@@ -15,6 +16,8 @@ const cover = () => `
   <section class="cover" id="top" aria-labelledby="name">
     <div class="cover-in">
       <h1 class="name" id="name"><span>Tejas</span> <span>Garg</span></h1>
+      ${dd.contours("hero-contours")}
+      ${dd.ticks()}
       <div class="me" data-print>${img(root, "me-sweater", [640, 1100], c.hero.photoAlt, "(max-width: 1023px) 80vw, 49vw", { eager: true })}</div>
       <div class="cover-a">
         <p class="thesis">${c.hero.thesis}</p>
@@ -35,7 +38,7 @@ const about = () => `
   <section class="sec" id="about" aria-labelledby="about-h">
     <div class="wrap about">
       <div class="about-text">
-        <h2 class="h2 rv" id="about-h">${c.about.heading}</h2>
+        <h2 class="h2 rv" id="about-h">${c.about.heading.replace("spreadsheets", `<span class="ul-word">spreadsheets${dd.underline()}</span>`)}</h2>
         <div class="prose rv">${c.about.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
       </div>
       <figure class="about-me rv">
@@ -69,6 +72,7 @@ const experience = () => `
         <h2 class="h2 rv" id="xp-h">${c.experience.heading}</h2>
         <p class="lead rv">${c.experience.lead}</p>
         <dl class="meta rv">${c.experience.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        ${dd.dealDoc()}
         <figure class="xp-me rv">${img(root, "me-suit", [520, 900], c.experience.photoAlt, "(max-width: 899px) 56vw, 300px")}</figure>
       </div>
       <div class="xp-main">
@@ -93,6 +97,7 @@ const leadership = () => {
         <div>
           <h2 class="h2 rv" id="lead-h">${L.heading}</h2>
           <p class="lead rv">${L.lead}</p>
+          ${dd.portico()}
         </div>
         ${print(root, L.councilPrint, "(max-width: 899px) 88vw, 440px", "rv tilt-r")}
       </div>
@@ -167,6 +172,7 @@ const achievements = () => {
     <div class="wrap award">
       <figure class="award-me rv">
         <span class="panel" aria-hidden="true"></span>
+        ${dd.laurel()}
         ${img(root, "me-award", [520, 900], A.photoAlt, "(max-width: 899px) 78vw, 440px")}
       </figure>
       <div class="award-text">
@@ -240,6 +246,8 @@ const outside = () => {
         <h2 class="h2 rv" id="out-h">${O.heading}</h2>
         <p class="lead rv">${O.text}</p>
         <ul class="interests rv" aria-label="Interests">${O.interests.map((i) => `<li>${i}</li>`).join("")}</ul>
+        ${dd.pencil()}
+        ${dd.plane()}
       </div>
       <div class="desk" data-desk>
         ${O.prints.map((p, i) => print(root, p, "(max-width: 899px) 44vw, 300px", `rv ${tilt[i % 4]} d${i + 1}`)).join("\n        ")}
@@ -256,7 +264,7 @@ const contact = () => `
         <div>
           <h2 class="h2 big rv" id="contact-h">${c.contact.heading}</h2>
           <p class="lead rv">${c.contact.lead}</p>
-          <a class="mail rv" href="mailto:${c.site.email}">${c.site.email} ${icon("out")}</a>
+          <span class="mail-wrap"><a class="mail rv" href="mailto:${c.site.email}">${c.site.email} ${icon("out")}</a>${dd.arrow("mail-arrow")}</span>
           ${contactLinks(root)}
         </div>
         ${seal(img(root, "me-seated", [300, 520], "", "110px", { cls: "sitter" }))}
