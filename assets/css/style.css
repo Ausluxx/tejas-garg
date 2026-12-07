@@ -558,7 +558,6 @@ html:not(.js) .filters { display: none; }
 .about-me::before { content: ""; position: absolute; inset: 14% -18px -18px 18px; background-image: linear-gradient(rgb(14 42 32 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(14 42 32 / .1) 1px, transparent 1px); background-size: 16px 16px; }
 
 /* internship, council: drawings in the side column */
-.dd-doc { width: min(240px, 74%); margin: 10px 0 0 2px; stroke: rgb(14 42 32 / .7); }
 .dd-portico { width: min(250px, 72%); margin-top: 6px; }
 
 /* award: laurel on the panel, a star at the heading */

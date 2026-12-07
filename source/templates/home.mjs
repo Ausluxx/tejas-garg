@@ -72,7 +72,6 @@ const experience = () => `
         <h2 class="h2 rv" id="xp-h">${c.experience.heading}</h2>
         <p class="lead rv">${c.experience.lead}</p>
         <dl class="meta rv">${c.experience.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-        ${dd.dealDoc()}
         <figure class="xp-me rv">${img(root, "me-suit", [520, 900], c.experience.photoAlt, "(max-width: 899px) 56vw, 300px")}</figure>
       </div>
       <div class="xp-main">
