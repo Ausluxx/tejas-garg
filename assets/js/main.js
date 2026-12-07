@@ -121,12 +121,22 @@
   /* ---- the "tg" sticker covers the photo's cut sleeve; on window shapes where it
      would touch the intro text, it steps aside instead ---- */
   var tgS = $(".stk-tg"), intro = $(".cover-a");
+  // the sticker's left outline, row by row (fraction of its width), measured from the image
+  var TG_EDGE = [0.119,0.096,0.09,0.09,0.09,0.104,0.188,0.19,0.192,0.192,0.05,0.015,0.002,0.002,0.002,0.01,0.196,0.198,0.198,0.198,0.198,0.198,0.198,0.204,0.21,0.219,0.233,0.252,0.277,0.313,0.492,0.492,0.492,0.492,0.5,0.51,0.525,0.546,0.579,0.633];
   function fitTg() {
     if (!tgS || !intro || getComputedStyle(tgS).display === "none") return;
     var host = tgS.offsetParent; if (!host) return;
-    var h = host.getBoundingClientRect(), t = intro.getBoundingClientRect();
-    var left = h.left + tgS.offsetLeft, top = h.top + tgS.offsetTop;
-    var hit = left < t.right + 10 && left + tgS.offsetWidth > t.left && top < t.bottom && top + tgS.offsetHeight > t.top;
+    var h = host.getBoundingClientRect();
+    var L = h.left + tgS.offsetLeft, T = h.top + tgS.offsetTop, W = tgS.offsetWidth, H = tgS.offsetHeight;
+    var lines = [], walk = doc.createTreeWalker(intro, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) { var rg = doc.createRange(); rg.selectNodeContents(n); lines = lines.concat([].slice.call(rg.getClientRects())); }
+    var hit = lines.some(function (r) {
+      for (var i = 0; i < TG_EDGE.length; i++) {
+        var y0 = T + i * H / TG_EDGE.length, y1 = y0 + H / TG_EDGE.length;
+        if (y1 > r.top && y0 < r.bottom && r.right + 12 > L + TG_EDGE[i] * W) return true;
+      }
+      return false;
+    });
     tgS.style.visibility = hit ? "hidden" : "";
   }
   fitTg(); window.addEventListener("resize", fitTg);

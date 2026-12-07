@@ -611,7 +611,7 @@ html:not(.js) .filters { display: none; }
   .stk { display: block; position: absolute; z-index: 4; height: auto; pointer-events: none; rotate: var(--r, 0deg); filter: drop-shadow(0 6px 10px rgb(14 42 32 / .18)); }
   #about { position: relative; }
   /* sized and placed so the solid stroke of the "t" covers the photo's cut sleeve edge (measured from the sticker's shape) */
-  .stk-tg { left: calc(50% - 29.4 * var(--u)); top: calc(-14.95 * var(--u)); width: calc(17 * var(--u)); --r: -8deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
+  .stk-tg { left: calc(50% - 32.75 * var(--u)); top: calc(-16 * var(--u)); width: calc(17 * var(--u)); --r: 2deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
   .council-wrap { position: relative; justify-self: end; width: 100%; max-width: 440px; }
   .council-wrap .print { max-width: none; }
   .stk-megaphone { left: -58px; top: -34px; width: 118px; --r: -14deg; }
