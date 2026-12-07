@@ -54,7 +54,6 @@ const numbers = () => `
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="h2" id="num-h">${c.numbers.heading}</h2>
-        ${dd.sticker(root, "calculator")}
         <p class="lead">${c.numbers.lead}</p>
       </div>
       <ul class="figs">
@@ -98,7 +97,6 @@ const leadership = () => {
         <div>
           <h2 class="h2 rv" id="lead-h">${L.heading}</h2>
           <p class="lead rv">${L.lead}</p>
-          ${dd.portico()}
         </div>
         <div class="council-wrap">${print(root, L.councilPrint, "(max-width: 899px) 88vw, 440px", "rv tilt-r")}${dd.sticker(root, "megaphone")}</div>
       </div>
@@ -199,7 +197,6 @@ const fineprint = () => `
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="h2" id="fp-h">${c.fineprint.heading}</h2>
-        ${dd.sticker(root, "cap")}
         <p class="lead">${c.fineprint.lead}</p>
       </div>
       <div class="fineprint">
@@ -249,8 +246,7 @@ const outside = () => {
         <h2 class="h2 rv" id="out-h">${O.heading}</h2>
         <p class="lead rv">${O.text}</p>
         <ul class="interests rv" aria-label="Interests">${O.interests.map((i) => `<li>${i}</li>`).join("")}</ul>
-        <div class="doodle-row">${dd.pencil()}${dd.sticker(root, "cat")}</div>
-        ${dd.plane()}
+        <div class="doodle-row">${dd.sticker(root, "cat")}</div>
       </div>
       <div class="desk" data-desk>
         ${O.prints.map((p, i) => print(root, p, "(max-width: 899px) 44vw, 300px", `rv ${tilt[i % 4]} d${i + 1}`)).join("\n        ")}

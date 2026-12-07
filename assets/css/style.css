@@ -39,7 +39,7 @@
   --pad: clamp(18px, 4vw, 56px);
   --nav-h: 68px;
   --sec: clamp(42px, 3.8vw, 58px);
-  --back: clamp(96px, 7vw, 108px);  /* top of the back cover: leaves room for the seated figure's legs */
+  --back: clamp(96px, 7vw, 108px);  /* top of the back cover on phones: room for the seated figure's legs */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
@@ -558,7 +558,6 @@ html:not(.js) .filters { display: none; }
 .about-me::before { content: ""; position: absolute; inset: 14% -18px -18px 18px; background-image: linear-gradient(rgb(14 42 32 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(14 42 32 / .1) 1px, transparent 1px); background-size: 16px 16px; }
 
 /* internship, council: drawings in the side column */
-.dd-portico { width: min(250px, 72%); margin-top: 6px; }
 
 /* award: laurel on the panel, a star at the heading */
 .dd-laurel { position: absolute; left: 50%; bottom: 2%; width: 96%; translate: -50% 0; stroke: rgb(243 238 225 / .5); stroke-width: 1.4; }
@@ -584,11 +583,8 @@ html:not(.js) .filters { display: none; }
   .outside-text { position: relative; }
 }
 @media (min-width: 1024px) {
-  .dd-ticks { display: block; position: absolute; z-index: 3; left: calc(50% + 6.2 * var(--u)); top: calc(10.4 * var(--u)); width: calc(3.8 * var(--u)); }
+  .dd-ticks { display: block; position: absolute; z-index: 3; left: calc(50% + 5.8 * var(--u)); top: calc(9.2 * var(--u)); width: calc(5.6 * var(--u)); }
   .dd-ticks .mark { stroke-width: 4.5; }
-}
-@media (max-width: 899px) {
-  .dd-portico { display: none; }
 }
 @media (max-width: 1099px) {
   .mail-arrow { display: none; }
@@ -607,21 +603,21 @@ html:not(.js) .filters { display: none; }
 /* ---------- stickers: cut-outs from the owner's set, laid over the page ----------
    Desktop only, each placed where it means something; they land once. */
 .stk { display: none; }
+@media (min-width: 900px) {
+  :root { --back: clamp(48px, 3.6vw, 64px); }
+}
 @media (min-width: 1024px) {
   :root { --u: min(1vw, max(9.6px, min(1.6svh, 20.8px))); }  /* the cover's unit, so stickers can line up with it */
   .stk { display: block; position: absolute; z-index: 4; height: auto; pointer-events: none; rotate: var(--r, 0deg); filter: drop-shadow(0 6px 10px rgb(14 42 32 / .18)); }
   #about { position: relative; }
-  .stk-tg { left: calc(var(--pad) + 23.5 * var(--u)); top: -76px; width: 110px; --r: -8deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
-  .ledger .sec-head { position: relative; }
-  .stk-calculator { right: 1%; top: -78px; width: 142px; --r: 9deg; }
+  /* over the cut where the sleeve meets the edge of the cover */
+  .stk-tg { left: max(calc(50% - 24.3 * var(--u) - 75px), calc(var(--pad) + 21.5 * var(--u) + 14px)); top: -96px; width: 150px; --r: -8deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
   .council-wrap { position: relative; justify-self: end; width: 100%; max-width: 440px; }
   .council-wrap .print { max-width: none; }
   .stk-megaphone { left: -58px; top: -34px; width: 118px; --r: -14deg; }
   .award-me .stk-burst { position: absolute; right: 6%; left: auto; top: -3%; width: 76px; margin: 0; --r: 6deg; filter: none; }
-  #credentials .sec-head { position: relative; }
-  .stk-cap { right: 2%; top: -10px; width: 170px; --r: -6deg; filter: none; }
   .doodle-row { display: flex; align-items: center; gap: 18px; }
-  .stk-cat { position: static; width: 96px; --r: -4deg; filter: none; }
+  .stk-cat { position: static; width: 132px; --r: -6deg; filter: none; }
   .stk-cursor { display: none; }
 }
 @media (min-width: 1024px) and (max-width: 1199px) {
