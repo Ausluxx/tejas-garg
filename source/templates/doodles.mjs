@@ -5,7 +5,17 @@
 // triggered by the same scroll reveal the rest of the page uses (class "rv").
 // Every drawing is decoration: aria-hidden, no text a reader needs.
 
+import { readFileSync } from "node:fs";
+
 const r = (n) => Math.round(n * 10) / 10;
+
+// stickers: cut-out pieces from the owner's sticker set, in assets/stickers
+const stickerSizes = JSON.parse(readFileSync(new URL("../../assets/stickers/sizes.json", import.meta.url), "utf8"));
+/** A decorative sticker that "lands" when its section arrives. */
+export const sticker = (root, name, cls = "") => {
+  const [w, h] = stickerSizes[name];
+  return `<img class="stk stk-${name} rv ${cls}" src="${root}assets/stickers/${name}.webp" width="${w}" height="${h}" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
+};
 const ink = (d, extra = "", delay = 0) => `<path class="ink${extra ? " " + extra : ""}" pathLength="1"${delay ? ` style="--dly:${delay}s"` : ""} d="${d}"/>`;
 const svg = (cls, vb, body, extra = "") => `<svg class="dd ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false"${extra}>${body}</svg>`;
 

@@ -36,6 +36,7 @@ const cover = () => `
 
 const about = () => `
   <section class="sec" id="about" aria-labelledby="about-h">
+    ${dd.sticker(root, "tg")}
     <div class="wrap about">
       <div class="about-text">
         <h2 class="h2 rv" id="about-h">${c.about.heading.replace("spreadsheets", `<span class="ul-word">spreadsheets${dd.underline()}</span>`)}</h2>
@@ -53,6 +54,7 @@ const numbers = () => `
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="h2" id="num-h">${c.numbers.heading}</h2>
+        ${dd.sticker(root, "calculator")}
         <p class="lead">${c.numbers.lead}</p>
       </div>
       <ul class="figs">
@@ -98,7 +100,7 @@ const leadership = () => {
           <p class="lead rv">${L.lead}</p>
           ${dd.portico()}
         </div>
-        ${print(root, L.councilPrint, "(max-width: 899px) 88vw, 440px", "rv tilt-r")}
+        <div class="council-wrap">${print(root, L.councilPrint, "(max-width: 899px) 88vw, 440px", "rv tilt-r")}${dd.sticker(root, "megaphone")}</div>
       </div>
       <ol class="rail">
         ${L.roles.map((r) => `<li class="role rv${r.now ? " now" : ""}">
@@ -172,6 +174,7 @@ const achievements = () => {
       <figure class="award-me rv">
         <span class="panel" aria-hidden="true"></span>
         ${dd.laurel()}
+        ${dd.sticker(root, "burst")}
         ${img(root, "me-award", [520, 900], A.photoAlt, "(max-width: 899px) 78vw, 440px")}
       </figure>
       <div class="award-text">
@@ -196,6 +199,7 @@ const fineprint = () => `
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="h2" id="fp-h">${c.fineprint.heading}</h2>
+        ${dd.sticker(root, "cap")}
         <p class="lead">${c.fineprint.lead}</p>
       </div>
       <div class="fineprint">
@@ -245,12 +249,13 @@ const outside = () => {
         <h2 class="h2 rv" id="out-h">${O.heading}</h2>
         <p class="lead rv">${O.text}</p>
         <ul class="interests rv" aria-label="Interests">${O.interests.map((i) => `<li>${i}</li>`).join("")}</ul>
-        ${dd.pencil()}
+        <div class="doodle-row">${dd.pencil()}${dd.sticker(root, "cat")}</div>
         ${dd.plane()}
       </div>
       <div class="desk" data-desk>
         ${O.prints.map((p, i) => print(root, p, "(max-width: 899px) 44vw, 300px", `rv ${tilt[i % 4]} d${i + 1}`)).join("\n        ")}
         <p class="desk-hint hand" aria-hidden="true">drag the photos around</p>
+        ${dd.sticker(root, "cursor")}
       </div>
     </div>
   </section>`;
