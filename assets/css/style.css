@@ -198,8 +198,6 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
   .name span:first-child { grid-column: 1; justify-self: end; }
   .name span:last-child { grid-column: 3; justify-self: start; }
   .me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: calc(48.6 * var(--u)); translate: -50% var(--drift, 0%); }
-  /* the photo is cropped straight through both sleeves; fade those edges into the green instead of a hard line */
-  .me { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); }
   .cover-a { position: absolute; z-index: 3; left: var(--pad); bottom: calc(4.6 * var(--u)); width: calc(21.5 * var(--u)); }
   .thesis { font-size: calc(2.45 * var(--u)); }
   .sub { margin-top: calc(1.4 * var(--u)); font-size: clamp(.9375rem, calc(1.2 * var(--u)), 1.1875rem); }
@@ -612,8 +610,8 @@ html:not(.js) .filters { display: none; }
   :root { --u: min(1vw, max(9.6px, min(1.6svh, 20.8px))); }  /* the cover's unit, so stickers can line up with it */
   .stk { display: block; position: absolute; z-index: 4; height: auto; pointer-events: none; rotate: var(--r, 0deg); filter: drop-shadow(0 6px 10px rgb(14 42 32 / .18)); }
   #about { position: relative; }
-  /* over the cut where the sleeve meets the edge of the cover */
-  .stk-tg { left: max(calc(50% - 24.3 * var(--u) - 75px), calc(var(--pad) + 21.5 * var(--u) + 14px)); top: -96px; width: 150px; --r: -8deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
+  /* sized and placed so the solid stroke of the "t" covers the photo's cut sleeve edge (measured from the sticker's shape) */
+  .stk-tg { left: calc(50% - 29.4 * var(--u)); top: calc(-14.95 * var(--u)); width: calc(17 * var(--u)); --r: -8deg; z-index: 6; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .3)); }
   .council-wrap { position: relative; justify-self: end; width: 100%; max-width: 440px; }
   .council-wrap .print { max-width: none; }
   .stk-megaphone { left: -58px; top: -34px; width: 118px; --r: -14deg; }
@@ -622,7 +620,7 @@ html:not(.js) .filters { display: none; }
   .stk-cat { position: static; width: 132px; --r: -6deg; filter: none; }
   .stk-cursor { display: none; }
 }
-@media (min-width: 1024px) and (max-width: 1199px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   .stk-tg { display: none; }
   .desk.can-drag .stk-cursor { display: block; left: calc(3% + 196px); top: -1%; width: 26px; --r: -8deg; filter: none; z-index: 5; }
 }

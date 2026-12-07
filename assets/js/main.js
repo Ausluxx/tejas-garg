@@ -118,6 +118,20 @@
     }
   });
 
+  /* ---- the "tg" sticker covers the photo's cut sleeve; on window shapes where it
+     would touch the intro text, it steps aside instead ---- */
+  var tgS = $(".stk-tg"), intro = $(".cover-a");
+  function fitTg() {
+    if (!tgS || !intro || getComputedStyle(tgS).display === "none") return;
+    var host = tgS.offsetParent; if (!host) return;
+    var h = host.getBoundingClientRect(), t = intro.getBoundingClientRect();
+    var left = h.left + tgS.offsetLeft, top = h.top + tgS.offsetTop;
+    var hit = left < t.right + 10 && left + tgS.offsetWidth > t.left && top < t.bottom && top + tgS.offsetHeight > t.top;
+    tgS.style.visibility = hit ? "hidden" : "";
+  }
+  fitTg(); window.addEventListener("resize", fitTg);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTg);
+
   /* ---- copy the email address, with a plain confirmation ---- */
   if (navigator.clipboard && window.isSecureContext) {
     $$("[data-copy]").forEach(function (btn) {
