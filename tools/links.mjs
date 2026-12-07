@@ -19,7 +19,8 @@ for (const p of pages) {
     if (/^(mailto:|data:)/.test(u)) continue;
     if (/^https?:/.test(u)) { if (!u.startsWith(site.url)) { if (!external.has(u)) external.set(u, []); external.get(u).push(p); } continue; }
     n++;
-    const [path, hash] = u.split("#");
+    // a ?v= version tag is not part of the file name
+    const path = u.split(/[?#]/)[0], hash = u.split("#")[1] || "";
     const target = path ? normalize(join(base, path)).split(sep).join("/") : p;
     if (path.startsWith("/")) { if (p !== "404.html") bad.push(`${p}: absolute path ${u}`); continue; }
     if (!existsSync(join(ROOT, target))) { bad.push(`${p}: missing file ${u}`); continue; }
