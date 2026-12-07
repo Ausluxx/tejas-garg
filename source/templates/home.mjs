@@ -1,5 +1,6 @@
 // The homepage, section by section. Words come from content/site.mjs.
 import * as c from "../content/site.mjs";
+import { coverArt } from "./art.mjs";
 import { projects } from "../content/projects.mjs";
 import { attr, href, ext, icon, linkIcon, tg, seal, img, shot, print, contactLinks, footer } from "./parts.mjs";
 
@@ -15,6 +16,7 @@ const cover = () => `
   <section class="cover" id="top" aria-labelledby="name">
     <div class="cover-in">
       <h1 class="name" id="name"><span>Tejas</span> <span>Garg</span></h1>
+      ${coverArt()}
       <div class="me" data-print>${img(root, "me-sweater", [640, 1100], c.hero.photoAlt, "(max-width: 1023px) 80vw, 49vw", { eager: true })}</div>
       <div class="cover-a">
         <p class="thesis">${c.hero.thesis}</p>
