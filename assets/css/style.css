@@ -198,79 +198,11 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
   .name span:first-child { grid-column: 1; justify-self: end; }
   .name span:last-child { grid-column: 3; justify-self: start; }
   .me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: calc(48.6 * var(--u)); translate: -50% var(--drift, 0%); }
-  .cover-a { position: absolute; z-index: 3; left: var(--pad); bottom: calc(15.6 * var(--u)); width: calc(21.5 * var(--u)); }  /* raised: the campus drawing sits below it */
+  .cover-a { position: absolute; z-index: 3; left: var(--pad); bottom: calc(4.6 * var(--u)); width: calc(21.5 * var(--u)); }
   .thesis { font-size: calc(2.45 * var(--u)); }
   .sub { margin-top: calc(1.4 * var(--u)); font-size: clamp(.9375rem, calc(1.2 * var(--u)), 1.1875rem); }
-  .cover-b { position: absolute; z-index: 3; right: var(--pad); bottom: calc(4.6 * var(--u)); width: calc(21.5 * var(--u)); display: grid; gap: max(20px, calc(1.7 * var(--u))); justify-items: end; text-align: right; }
-  .cover-b .ctas { flex-direction: column; align-items: flex-end; gap: max(12px, var(--u)); }  /* stacked, as in the reference */
-}
-
-/* ---------- 6b. the drawn layer on the cover ----------
-   Positions come from the reference layout, in cover units (--u). Things
-   beside the figure sit in a "lane": centred between the head (10u from the
-   middle) and the inner edge of the copy column. Narrower windows drop the
-   chart and the books first, so nothing ever lands on the words. */
-.art { display: none; }
-.art .ink, .art .grid, .art-chart path, .art-chart rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.art .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.art-contours, .art-campus, .art-books { stroke: var(--on-cover); }
-.art-contours { stroke-width: 1.3; opacity: .42; }
-.art-campus { stroke-width: 1.35; opacity: .62; }
-.art-campus .thin { stroke-width: .9; opacity: .8; }
-.art-books { stroke-width: 1.4; opacity: .7; }
-.art-books text { fill: var(--on-cover); stroke: none; font-family: var(--hand); font-weight: 500; font-size: 18px; }
-.art-swirl, .art-sparks, .art-ring, .art-under { stroke: var(--hi); }
-.art-swirl { stroke-width: 3; }
-.art-sparks { stroke-width: 4.5; }
-.art-chart .grid { stroke: var(--on-cover); stroke-width: .8; opacity: .14; }
-.art-chart .candle { stroke: var(--hi); stroke-width: 1.6; }
-.art-chart .candle .up { fill: var(--hi); }
-.art-chart .cream { stroke: var(--on-cover); stroke-width: 1.8; }
-
-@media (min-width: 1024px) {
-  .art { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .art > * { position: absolute; }
-  .art-contours { z-index: 0; left: 0; top: 0; width: calc(22 * var(--u)); }
-  .art-grid { z-index: 0; right: 0; top: calc(8 * var(--u)); width: calc(15 * var(--u)); height: calc(16.5 * var(--u));
-    background-image: linear-gradient(rgb(243 238 225 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(243 238 225 / .16) 1px, transparent 1px);
-    background-size: calc(2.1 * var(--u)) calc(2.1 * var(--u));
-    -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent); mask-image: radial-gradient(closest-side, #000 25%, transparent); }
-  .art-campus { z-index: 1; left: calc(1.1 * var(--u)); bottom: calc(2.6 * var(--u)); width: calc(47 * var(--u)); }
-  /* the books sit between the sweater and the buttons, and shrink to fit that gap */
-  .art-books { z-index: 1; bottom: calc(3.5 * var(--u)); left: calc(50% + 25 * var(--u));
-    width: max(0px, min(calc(18 * var(--u)), calc(50% - var(--pad) - 232px - 26 * var(--u)))); }
-  .art-swirl { z-index: 1; left: calc(50% - 24.1 * var(--u)); top: calc(19.1 * var(--u)); width: calc(44.1 * var(--u)); }
-  .art-sparks { z-index: 3; left: calc(50% + 5.3 * var(--u)); top: calc(9.9 * var(--u)); width: calc(4.4 * var(--u)); }
-
-  .art-sticky { z-index: 3; top: calc(29.8 * var(--u)); width: calc(12.4 * var(--u));
-    left: calc((var(--pad) + 21.5 * var(--u) + 50% - 10 * var(--u)) / 2); translate: -50% 0; rotate: -6deg;
-    padding: calc(1.7 * var(--u)) calc(1.5 * var(--u)) calc(1.5 * var(--u)); background: #efe6c6; color: #26302a;
-    box-shadow: 0 2px 3px rgb(0 0 0 / .25), 0 calc(1.6 * var(--u)) calc(2.6 * var(--u)) calc(-1 * var(--u)) rgb(0 0 0 / .55); }
-  .art-sticky .tape { position: absolute; top: calc(-.8 * var(--u)); left: 50%; width: calc(4 * var(--u)); height: calc(1.5 * var(--u)); translate: -50% 0; rotate: -2deg; background: rgb(242 217 74 / .85); }
-  .art-sticky ul { display: grid; gap: calc(.55 * var(--u)); font-family: var(--hand); font-weight: 500; font-size: calc(1.8 * var(--u)); line-height: 1.1; }
-  .art-sticky li { display: flex; align-items: center; gap: calc(.8 * var(--u)); }
-  .art-sticky i { flex: none; width: calc(1.1 * var(--u)); height: calc(1.1 * var(--u)); border: 1.6px solid #26302a; border-radius: 2px; display: grid; place-items: center; }
-  .art-sticky i svg { width: 120%; height: 120%; fill: none; stroke: #26302a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .art-sticky .done span { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 96% / 108% .2em; }
-  .art-arrow { position: absolute; left: calc(-5 * var(--u)); top: calc(7.2 * var(--u)); width: calc(3.4 * var(--u)); stroke: var(--on-cover); stroke-width: 2.2; rotate: 6deg; }
-
-  .art-right { z-index: 3; top: calc(27.9 * var(--u)); display: flex; align-items: flex-start; gap: calc(2.2 * var(--u));
-    right: calc((var(--pad) + 21.5 * var(--u) + 50% - 10 * var(--u)) / 2); translate: 50% 0; }
-  .art-chart { width: calc(12.9 * var(--u)); margin-top: calc(.4 * var(--u)); overflow: visible; }
-  .art-words { position: relative; rotate: -4deg; }
-  .art-words ul { font-family: var(--hand); font-weight: 500; font-size: calc(1.8 * var(--u)); line-height: calc(2.45 * var(--u)); color: var(--on-cover); padding-left: calc(.6 * var(--u)); }
-  .art-ring { position: absolute; left: calc(-1.1 * var(--u)); top: calc(-.75 * var(--u)); width: calc(9.6 * var(--u)); stroke-width: 2.6; overflow: visible; }
-  .art-under { position: absolute; left: 0; top: calc(11.9 * var(--u)); width: calc(8.6 * var(--u)); stroke-width: 3.2; overflow: visible; }
-}
-/* windows narrower than the reference: drop the chart and books, keep the rest */
-@media (min-width: 1024px) and (max-aspect-ratio: 39/20) {
-  .art-chart, .art-books { display: none; }
-  .art-sticky { scale: .9; }
-  .art-right { top: calc(30.5 * var(--u)); }
-}
-/* close to square: the lanes are too narrow for the note */
-@media (min-width: 1024px) and (max-aspect-ratio: 8/5) {
-  .art-sticky, .art-right { display: none; }
+  .cover-b { position: absolute; z-index: 3; right: var(--pad); bottom: calc(4.6 * var(--u)); width: calc(21.5 * var(--u)); display: grid; gap: 20px; justify-items: end; text-align: right; }
+  .cover-b .ctas { justify-content: flex-end; }
 }
 
 /* ---------- 7. homepage sections ---------- */
@@ -639,19 +571,6 @@ html:not(.js) .filters { display: none; }
   .name span:last-child { animation-delay: .09s; }
   .cover mark { animation: swipe .8s var(--ease) 1s both; }
   .cover-a, .cover-b { animation: up .9s var(--ease) .45s both; }
-  /* the drawn layer arrives after the name and photo: strokes draw themselves,
-     the note drops onto the page, the words are written out */
-  .art .ink { animation: ink var(--d, 1.1s) var(--ease) var(--t, 1.25s) both; }
-  .art-swirl .ink { --t: .95s; --d: 1.6s; }
-  .art-sparks .ink { --t: 1.3s; --d: .45s; }
-  .art-ring .ink { --t: 2.2s; --d: .8s; }
-  .art-under .ink { --t: 2.55s; --d: .6s; }
-  .art-grid { animation: fade 1.4s ease .6s both; }
-  .art-books text { animation: fade .6s ease 1.9s both; }
-  .art-sticky { animation: stick .9s cubic-bezier(.34, 1.4, .64, 1) 1.05s both; }
-  .art-sticky li, .art-words li { animation: write .55s var(--ease) calc(1.55s + var(--k) * .16s) both; }
-  .art-words li { animation-delay: calc(1.6s + var(--k) * .14s); }
-  .art-chart .candle { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .55s var(--ease) calc(1.55s + var(--k) * .07s) both; }
   .cover-b { animation-delay: .6s; }
   .js .me img { opacity: .01; }
   .js .me.inked img { opacity: 1; }
@@ -671,11 +590,6 @@ html:not(.js) .filters { display: none; }
 @property --drift { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @keyframes rise { from { opacity: 0; translate: 0 34%; } }
 @keyframes up { from { opacity: 0; translate: 0 22px; } }
-@keyframes ink { from { stroke-dashoffset: 1; } }
-@keyframes fade { from { opacity: 0; } }
-@keyframes stick { from { opacity: 0; translate: -50% -18px; rotate: -15deg; } }
-@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes grow { from { opacity: 0; scale: 1 0; } }
 @keyframes swipe { from { background-size: 0 92%; } }
 @keyframes draw { from { scale: 1 0; } }
 @keyframes drift { to { --drift: 7%; } }
@@ -693,7 +607,7 @@ html:not(.js) .filters { display: none; }
 
 /* ---------- 12. on paper ---------- */
 @media print {
-  .nav, .skip, .burger, .desk-hint, .filters, .preview, .sitter, .seal, .art { display: none !important; }
+  .nav, .skip, .burger, .desk-hint, .filters, .preview, .sitter, .seal { display: none !important; }
   .js .rv, .js .rv mark { opacity: 1 !important; translate: none !important; }
   .cover, .back { background: #fff !important; color: #000 !important; }
   .cover { height: auto !important; }
