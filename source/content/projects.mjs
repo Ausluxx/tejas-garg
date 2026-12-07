@@ -14,7 +14,7 @@ export const projects = [
     slug: "nse-momentum-quality",
     name: "NSE Momentum + Quality",
     group: "markets",
-    kind: "Factor investing · Python · Streamlit",
+    kind: "Factor investing, Python, Streamlit",
     status: "Live dashboard",
     question: "Do momentum and quality still earn their keep on Indian large-caps once you pay real trading costs?",
     sections: [
@@ -50,7 +50,7 @@ export const projects = [
     slug: "fama-french",
     name: "Fama-French Factor Engine",
     group: "markets",
-    kind: "Quantitative finance · Python · Streamlit",
+    kind: "Quantitative finance, Python, Streamlit",
     status: "Live dashboard",
     question: "What drives Indian equity returns beyond the market, and how do you report it without overstating the case?",
     sections: [
@@ -77,7 +77,7 @@ export const projects = [
     slug: "spacex-dcf",
     name: "SpaceX DCF",
     group: "valuation",
-    kind: "Valuation · Financial modelling · Excel",
+    kind: "Valuation, Financial modelling, Excel",
     status: "Model on GitHub",
     question: "What is SpaceX actually worth, valued from the ground up using its own S-1/A filing?",
     sections: [
@@ -87,13 +87,13 @@ export const projects = [
       ["What it taught me", "Years of negative free cash flow from launch infrastructure, satellites and AI compute pushed most of the value into the terminal value. A DCF isn’t a single correct price; it’s a coherent story about growth, margins, capex, working capital, WACC and terminal value."],
     ],
     results: [
-      ["Gordon Growth", "$10.77", "Base · Bear $0.68 · Bull $32.63"],
-      ["Exit multiple", "$30.46", "Base · Bear $9.03 · Bull $63.15"],
+      ["Gordon Growth", "$10.77", "Base, Bear $0.68, Bull $32.63"],
+      ["Exit multiple", "$30.46", "Base, Bear $9.03, Bull $63.15"],
       ["Market price", "$157.54", "Nasdaq close, 1 July 2026"],
     ],
     bars: {
       caption: "<b>Implied value per share against the market price.</b> Three scenarios, two terminal-value methods.",
-      rows: [["Gordon · Bear", 0.43, "$0.68"], ["Gordon · Base", 6.84, "$10.77"], ["Gordon · Bull", 20.71, "$32.63"], ["Exit · Bear", 5.73, "$9.03"], ["Exit · Base", 19.33, "$30.46"], ["Exit · Bull", 40.08, "$63.15", "pick"], ["Market price", 100, "$157.54", "base"]],
+      rows: [["Gordon, Bear", 0.43, "$0.68"], ["Gordon, Base", 6.84, "$10.77"], ["Gordon, Bull", 20.71, "$32.63"], ["Exit, Bear", 5.73, "$9.03"], ["Exit, Base", 19.33, "$30.46"], ["Exit, Bull", 40.08, "$63.15", "pick"], ["Market price", 100, "$157.54", "base"]],
     },
     concepts: ["Three-statement model", "Segment forecasts", "Scenario analysis", "Gordon Growth", "Exit multiple", "WACC", "Terminal value"],
     images: [
@@ -111,7 +111,7 @@ export const projects = [
     slug: "research-terminal",
     name: "Morning Dashboard & Research Terminal",
     group: "markets",
-    kind: "Equity research · AI-assisted · Python",
+    kind: "Equity research, AI-assisted, Python",
     status: "Personal tool",
     question: "What if research followed what had actually happened, instead of what the stock did?",
     sections: [
@@ -127,7 +127,7 @@ export const projects = [
     slug: "matiks",
     name: "Matiks Retention Case",
     group: "product",
-    kind: "Product case competition · 2026",
+    kind: "Product case competition, 2026",
     status: "Competition entry",
     question: "Which feature next, or is that entirely the wrong question?",
     sections: [
@@ -148,7 +148,7 @@ export const projects = [
     slug: "remitright",
     name: "RemitRight",
     group: "product",
-    kind: "Fintech · FX · Course: FinTech, Shiv Nadar University",
+    kind: "Fintech, FX (course: FinTech, Shiv Nadar University)",
     status: "Course project",
     question: "Providers quietly take 0.3–0.8% above the mid-market rate on every remittance. Can a spread simply tell people when it’s fair?",
     sections: [
@@ -164,7 +164,7 @@ export const projects = [
     slug: "nourishrx",
     name: "NourishRx",
     group: "valuation",
-    kind: "Startup finance · Capstone, Entrepreneurial Finance",
+    kind: "Startup finance (Capstone, Entrepreneurial Finance)",
     status: "Capstone, live site",
     question: "Can you build a startup end to end, and defend it the way a founder would in front of investors?",
     sections: [
@@ -193,7 +193,7 @@ export const projects = [
     slug: "ai-research-assistant",
     name: "AI Research Assistant",
     group: "building",
-    kind: "Equity research · AI experiment",
+    kind: "Equity research, AI experiment",
     status: "In development",
     building: true,
     question: "How much of the grunt work in equity research can a local model genuinely take off my hands?",
@@ -208,7 +208,7 @@ export const projects = [
     slug: "ai-expense-tracker",
     name: "AI Expense Tracker",
     group: "building",
-    kind: "Personal finance · Installable phone app",
+    kind: "Personal finance, Installable phone app",
     status: "In development",
     building: true,
     question: "Expense tracking fails because logging is a chore. What if you could just type “180 Uber”?",

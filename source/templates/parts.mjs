@@ -76,7 +76,7 @@ export const contactLinks = (root) => `<div class="c-links">
 export const footer = () => `<footer class="foot">
         <span class="brand">${tg()}<span>Tejas Garg</span></span>
         <p>${site.footnote}</p>
-        <span>© 2026 · New Delhi</span>
+        <span>© 2026, New Delhi</span>
       </footer>`;
 
 /** The whole document around a page body. */

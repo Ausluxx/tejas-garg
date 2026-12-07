@@ -155,7 +155,7 @@ const work = () => `
       </div>
       ${c.work.featured.map(feature).join("\n      ")}
       <ul class="more rv">
-        ${projects.filter((p) => !c.work.featured.includes(p.slug)).map((p) => `<li><a href="work/${p.slug}.html"><span class="more-name">${p.name}</span><span class="more-kind">${p.building ? '<span class="hand">in development</span>' : p.kind.split(" · ")[0]}</span>${icon("right")}</a></li>`).join("\n        ")}
+        ${projects.filter((p) => !c.work.featured.includes(p.slug)).map((p) => `<li><a href="work/${p.slug}.html"><span class="more-name">${p.name}</span><span class="more-kind">${p.building ? '<span class="hand">in development</span>' : p.kind.split(/, | \(/)[0]}</span>${icon("right")}</a></li>`).join("\n        ")}
       </ul>
     </div>
   </section>`;

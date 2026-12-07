@@ -16,7 +16,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/tejas-garg-806b4a22b",
   github: "https://github.com/Ausluxx",
   resume: "assets/resume/Tejas-Garg-Resume.pdf",
-  role: "Economics & Finance · Shiv Nadar University ’27 · New Delhi",
+  role: "Economics & Finance, Shiv Nadar University ’27, New Delhi",
   title: "Tejas Garg · Economics & Finance, Shiv Nadar University",
   description:
     "Tejas Garg studies Economics & Finance at Shiv Nadar University (2027). Investment banking intern at Resurgent India, Student Council Vice President, Student of the Year 2026, and the builder of nine finance projects.",
@@ -61,10 +61,10 @@ export const experience = {
     ["When", "June–August 2025"],
   ],
   streams: [
-    { name: "Deal Tracker", fig: "200+ rounds · 150+ funds", text: "Built and maintained a live tracker of Indian funding rounds and funds on Tracxn, mapping sector focus, investment stage and portfolio fit, so each mandate could be matched to the investors most likely to invest." },
+    { name: "Deal Tracker", fig: "200+ rounds, 150+ funds", text: "Built and maintained a live tracker of Indian funding rounds and funds on Tracxn, mapping sector focus, investment stage and portfolio fit, so each mandate could be matched to the investors most likely to invest." },
     { name: "Valuation benchmarking", fig: "15+ companies", text: "Ran structured peer comparisons of valuation multiples and competitive positioning. The output fed straight into Resurgent’s deal-pipeline research." },
     { name: "Investment profiles", fig: "15+ firms", text: "Researched and wrote profiles of each company’s business model, sector dynamics and financial position, in the standard format the deal team used to screen opportunities." },
-    { name: "Investor mapping & outreach", fig: "10+ mandates · 100+ new investors", text: "Built investor databases for 10+ fundraising mandates, mapping 50+ active investors by stage, sector and portfolio fit. Identified and profiled 100+ new investors, reached out through cold emails and calls, and escalated the responsive ones to senior bankers." },
+    { name: "Investor mapping & outreach", fig: "10+ mandates, 100+ new investors", text: "Built investor databases for 10+ fundraising mandates, mapping 50+ active investors by stage, sector and portfolio fit. Identified and profiled 100+ new investors, reached out through cold emails and calls, and escalated the responsive ones to senior bankers." },
   ],
   sectors: ["Fintech", "Renewable energy", "B2B marketplaces", "Healthcare", "Education finance", "Consumer goods"],
   photoAlt: "Tejas Garg in a grey-blue suit with a lanyard, hands in his pockets",
@@ -82,7 +82,7 @@ export const leadership = {
         "I left behind a centralised treasury database and financial ledger covering the University’s clubs and societies, along with standardised MoU templates, audit procedures, procurement SOPs and the Treasury Policy Compendium I co-authored. I also worked with the administration on fee and reimbursement issues, including a fee analysis that was taken to the Vice-Chancellor.",
         "The aim was simple. Make the University’s financial processes easier to understand, track and hand over to the next team.",
       ],
-      print: { img: "sot-cert", sizes: [700, 1200], alt: "Tejas Garg on stage collecting his Secretary of Treasury certificate", cap: "2025–26 council · completed" },
+      print: { img: "sot-cert", sizes: [700, 1200], alt: "Tejas Garg on stage collecting his Secretary of Treasury certificate", cap: "2025–26 council, completed" },
     },
     {
       title: "Secretary of Senate",
@@ -126,11 +126,11 @@ export const achievements = {
   prints: [
     { img: "soy-stage", sizes: [700, 1200], alt: "Tejas Garg on stage receiving the Student of the Year award, under a projected slide naming him", cap: "9 April 2026" },
     { img: "deans-spring", sizes: [480, 900], alt: "Tejas Garg in a pale blue shirt holding his Dean’s List certificate", cap: "SGPA 9.32" },
-    { img: "deans-monsoon", sizes: [700, 1200], alt: "Tejas Garg on stage receiving a Dean’s List certificate, beside a slide listing his SGPA of 8.96", cap: "Dean’s List again · 8.96" },
+    { img: "deans-monsoon", sizes: [700, 1200], alt: "Tejas Garg on stage receiving a Dean’s List certificate, beside a slide listing his SGPA of 8.96", cap: "Dean’s List again, 8.96" },
   ],
   others: [
-    { name: "Dean’s List, Spring 2025", note: "Top 10% of the programme · SGPA 9.32" },
-    { name: "Dean’s List, Monsoon 2025", note: "Top 10% of the programme · SGPA 8.96" },
+    { name: "Dean’s List, Spring 2025", note: "Top 10% of the programme, SGPA 9.32" },
+    { name: "Dean’s List, Monsoon 2025", note: "Top 10% of the programme, SGPA 8.96" },
     { name: "Top 3.3% of 9,172 registrants", note: "Matiks product case competition (case round), 2026", href: "work/matiks.html" },
   ],
 };
@@ -140,17 +140,17 @@ export const fineprint = {
   lead: "Education, training and tools, for anyone reading closely.",
   blocks: [
     { title: "Education", items: [
-      ["B.Sc. (Research) in Economics & Finance", "Shiv Nadar University, Greater Noida · 2023–2027 (expected)"],
+      ["B.Sc. (Research) in Economics & Finance", "Shiv Nadar University, Greater Noida, 2023–2027 (expected)"],
       ["8.83/10 CGPA through semester 6"],
-      ["Dean’s List, Spring 2025 and Monsoon 2025", "Top 10% of the programme · SGPA 9.32 and 8.96"],
+      ["Dean’s List, Spring 2025 and Monsoon 2025", "Top 10% of the programme, SGPA 9.32 and 8.96"],
     ] },
     { title: "Coursework", items: [["Corporate Finance"], ["Strategic Business Finance"], ["Corporate Valuation"], ["Financial Econometrics"], ["Derivatives & Risk Management"], ["Entrepreneurial Finance"], ["FinTech"], ["Business Law"]] },
     { title: "Certifications", items: [
       ["Bloomberg Market Concepts", "Bloomberg"],
       ["Bloomberg Finance Fundamentals", "Bloomberg"],
       ["Financial Markets", "Yale University"],
-      ["McKinsey.org Forward Program", "McKinsey.org · June 2026"],
-      ["Introduction to Modern AI", "Cisco · June 2026"],
+      ["McKinsey.org Forward Program", "McKinsey.org, June 2026"],
+      ["Introduction to Modern AI", "Cisco, June 2026"],
     ] },
     { title: "Toolkit", items: [
       ["Financial modelling"], ["Valuation: DCF and comparable companies"], ["Forecasting: Box-Jenkins / ARIMA"], ["Enterprise risk analysis"],
