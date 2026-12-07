@@ -1,6 +1,12 @@
 // Shared pieces every page uses: the <head>, the navigation, pictures, icons.
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { site } from "../content/site.mjs";
+
+// A short fingerprint of each file, added to its link, so browsers fetch a new
+// version the moment the file changes instead of using a stale saved copy.
+const version = (rel) => createHash("sha1").update(readFileSync(new URL("../../" + rel, import.meta.url))).digest("hex").slice(0, 8);
+const cssV = version("assets/css/style.css"), jsV = version("assets/js/main.js");
 
 const sizes = JSON.parse(readFileSync(new URL("../content/images.json", import.meta.url), "utf8"));
 
@@ -108,7 +114,7 @@ ${site.preview ? '<meta name="robots" content="noindex">\n' : ""}<meta name="the
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${og}">
 ${jsonld}<link rel="preload" href="${root}assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}assets/css/style.css">
+<link rel="stylesheet" href="${root}assets/css/style.css?v=${cssV}">
 <script>
   /* Scroll reveals only hide content once the script layer is confirmed running.
      If it has not started within 2.5s, everything is shown as plain content. */
@@ -122,7 +128,7 @@ ${nav(root, page)}
 <main id="main">
 ${body}
 </main>
-<script src="${root}assets/js/main.js" defer></script>
+<script src="${root}assets/js/main.js?v=${jsV}" defer></script>
 </body>
 </html>
 `;

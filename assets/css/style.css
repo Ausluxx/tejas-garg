@@ -198,6 +198,8 @@ mark { color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) no-r
   .name span:first-child { grid-column: 1; justify-self: end; }
   .name span:last-child { grid-column: 3; justify-self: start; }
   .me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: calc(48.6 * var(--u)); translate: -50% var(--drift, 0%); }
+  /* the photo is cropped straight through both sleeves; fade those edges into the green instead of a hard line */
+  .me { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); }
   .cover-a { position: absolute; z-index: 3; left: var(--pad); bottom: calc(4.6 * var(--u)); width: calc(21.5 * var(--u)); }
   .thesis { font-size: calc(2.45 * var(--u)); }
   .sub { margin-top: calc(1.4 * var(--u)); font-size: clamp(.9375rem, calc(1.2 * var(--u)), 1.1875rem); }
