@@ -121,6 +121,10 @@ export const projects = [
       ["What it taught me", "What makes a company worth researching right now, and how to turn scattered fundamentals into something you can act on."],
     ],
     concepts: ["Event-driven research", "Source-tier checks", "India and global macro", "IPO tracking", "FMP market data"],
+    images: [
+      { file: "terminal-dashboard.webp", alt: "The weekly finance dashboard for 30 November to 6 December 2026: a summary line on the RBI's 50 basis point hike, then a What Changed This Week list of new stories", cap: "The finance dashboard, edition for the week of 30 November to 6 December 2026." },
+      { file: "terminal-wiki.webp", alt: "The finance wiki: a searchable archive of 48 entries, open on a concept entry explaining base effects with a November 2026 GST example", cap: "The finance wiki, where every concept and deep dive from the dashboard is archived and searchable." },
+    ],
     links: [["Overview on LinkedIn", "https://lnkd.in/p/geyTbaSv"]],
   },
   {
@@ -142,6 +146,10 @@ export const projects = [
       ["Spend gate", "50", "player k-factor test"],
     ],
     concepts: ["Retention", "k-factor", "Viral loops", "Primary research dataset", "Search demand"],
+    images: [
+      { file: "matiks-cover.webp", alt: "Cover slide of the Matiks case submission: Make every match grow Matiks, a self-growing competitive-intelligence platform", cap: "The cover of the 24-slide case submission." },
+      { file: "matiks-solution.webp", alt: "Solution slide: one match produces two compounding assets, a Challenge Card that grows outward and a Cognitive Portfolio that grows inward", cap: "The solution: one match, two compounding assets." },
+    ],
     links: [["Read the case", "https://lnkd.in/p/g7uMvx6B"]],
   },
   {
@@ -158,6 +166,9 @@ export const projects = [
       ["What it taught me", "Baselines, mean reversion and how macro events move FX spreads. And one question from our professor that reshaped the business: if remittance companies don’t partner with you, you’re an information portal, so what’s the moat? Built with a team of six."],
     ],
     concepts: ["FX spreads", "z-scores", "Rolling baseline", "Mean reversion", "All-in transfer cost"],
+    images: [
+      { file: "remitright-spread.webp", alt: "RemitRight prototype: a chart of the USD/INR bid-ask spread in basis points against its 30-day baseline, and the last seven days scored amber or red", cap: "The prototype’s spread view: each day’s USD/INR spread against its 30-day baseline, scored amber or red." },
+    ],
     links: [["Write-up on LinkedIn", "https://www.linkedin.com/posts/tejas-garg-806b4a22b_fintech-economics-remittance-ugcPost-7455692689859178496-s90S/"]],
   },
   {
