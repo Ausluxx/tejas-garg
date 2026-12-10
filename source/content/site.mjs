@@ -184,6 +184,17 @@ export const outside = {
     { img: "amritsar", sizes: [480, 900], alt: "Tejas Garg at night at the Golden Temple in Amritsar, its gold reflected in the water behind him", cap: "Golden Temple, Amritsar" },
     { img: "bali", sizes: [480, 900], alt: "Tejas Garg on the coast in Bali", cap: "Bali" },
   ],
+  art: {
+    heading: "Drawing & design",
+    text: "Vector art I made in Photoshop in 2022.",
+    link: ["More on Instagram", "https://www.instagram.com/tejas_ausluxx/"],
+    pieces: [
+      { img: "art-samurai", alt: "Illustration by Tejas Garg: a samurai in silhouette under a wind-bent tree, with pagodas, torii gates and a red sun", cap: "Samurai’s Journey" },
+      { img: "art-hunter", alt: "Illustration by Tejas Garg: an archer in silhouette drawing a bow towards a deer in a teal forest clearing", cap: "Hunter in the Forest" },
+      { img: "art-valley", alt: "Illustration by Tejas Garg: a biplane over a green valley with deer, pine trees and cliffs at sunrise", cap: "Vector landscape" },
+      { img: "art-forest", alt: "Illustration by Tejas Garg: deer in front of a huge moon between tall pine trees on a purple night", cap: "Forest Landscape 2" },
+    ],
+  },
 };
 
 export const contact = {

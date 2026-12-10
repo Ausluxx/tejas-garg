@@ -254,6 +254,13 @@ const outside = () => {
         ${dd.sticker(root, "cursor")}
       </div>
     </div>
+    <div class="wrap art">
+      <h3 class="h3 rv">${O.art.heading}</h3>
+      <ul class="art-row">
+        ${O.art.pieces.map((p) => `<li class="rv ${p.img}"><figure>${img(root, p.img, [480, 900], p.alt, p.img === "art-samurai" || p.img === "art-valley" ? "(max-width: 899px) 92vw, 420px" : "(max-width: 899px) 46vw, 200px")}<figcaption class="hand">${p.cap}</figcaption></figure></li>`).join("\n        ")}
+      </ul>
+      <p class="art-foot rv">${O.art.text} <a class="link" href="${O.art.link[1]}" target="_blank" rel="noopener">${O.art.link[0]} ${icon("out")}</a></p>
+    </div>
   </section>`;
 };
 

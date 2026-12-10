@@ -30,6 +30,11 @@ IMAGES = {
     "deans-spring": ("Deans - Spring 2025.jpeg", "photo", [900, 480], None),
     "deans-monsoon": ("Deans Monsoon.jpeg", "photo", [1200, 700], None),
     "sot-cert": ("SOT certificate.jpeg", "photo", [1200, 700], None),
+    # his own illustrations, cropped to the artwork alone
+    "art-samurai": ("Art - Samurai's Journey.webp", "photo", [900, 480], (0, 189, 814, 651)),
+    "art-hunter": ("Art - Hunter in the Forest.webp", "photo", [900, 480], (82, 39, 584, 779)),
+    "art-valley": ("Art - Valley landscape.webp", "photo", [900, 480], (0, 114, 822, 710)),
+    "art-forest": ("Art - Forest Landscape 2.webp", "photo", [900, 480], (142, 0, 672, 820)),
 }
 
 def main():
